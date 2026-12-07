@@ -115,6 +115,7 @@ def render_event(event):
     state = event["status"]
     is_online = event["format"] == "online"
     location = " • ".join(value for value in (event["city"], event.get("venue"), event.get("address")) if value)
+    card_location = " · ".join(value for value in (event["city"], event.get("venue")) if value)
     if not is_online and not event.get("address"):
         location += " • адрес уточняется"
     artwork = event["image"]
@@ -151,14 +152,13 @@ def render_event(event):
           <figcaption>{credit}</figcaption>
         </figure>
         <div class="event-content">
-          <div class="event-meta"><span class="category">{escape(event['category'])}</span><span>{FORMATS[event['format']]}</span></div>
-          <h3 id="{slug}-title">{escape(event['title'])}</h3>
-          <p class="location">{escape(location)}</p>
-          <p class="event-summary">{escape(event['description'])}</p>
-          <div class="event-labels">
+          <div class="event-meta">
+            <span class="category">{escape(event['category'])}</span><span>{FORMATS[event['format']]}</span>
             <span class="event-state">{STATUSES[state]}</span>
-            <span class="coverage">{COVERAGE[edit['coverage']]}</span>
           </div>
+          <h3 id="{slug}-title">{escape(event['title'])}</h3>
+          <p class="location">{escape(card_location)}</p>
+          <p class="event-summary">{escape(event['description'])}</p>
           <details>
             <summary><span>Детали и идеи для СММ</span><span class="plus" aria-hidden="true"></span></summary>
             <div class="detail-body">
