@@ -80,7 +80,7 @@ function render() {
   }
 
   for (const button of buttons) button.setAttribute("aria-pressed", String(button.dataset.view === view));
-  title.textContent = selectedMonth ? month.selectedOptions[0].textContent : view === "archive" ? "Архив событий" : "На горизонте";
+  title.textContent = selectedMonth ? month.selectedOptions[0].textContent : view === "archive" ? "Архив событий" : "Ближайшие события";
   results.textContent = "Событий в списке: " + shown.length;
   empty.hidden = shown.length > 0;
   reset.hidden = !words.length && !format.value;
