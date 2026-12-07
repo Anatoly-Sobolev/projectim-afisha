@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263ccb">
+  <meta name="description" content="Афиша событий Проектим для контент-плана: омские мероприятия, онлайн-события и архив с источниками.">
+  <title>Афиша событий — Проектим</title>
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="assets/afisha.css">
+  <script src="assets/afisha.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#calendar">Перейти к событиям</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <div class="wordmark"><span class="brand-mark" aria-hidden="true"></span>Проектим</div>
+      <h1>Афиша событий</h1>
+      <p>Омские и онлайн-события для контент-плана</p>
+      <div class="masthead-art" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+  </header>
+
+  <main class="wrap" id="calendar">
+    <div class="toolbar" id="controls" hidden>
+      <div class="periods" role="group" aria-label="Период событий">
+        <button type="button" class="period-button" data-view="upcoming" aria-pressed="true">Ближайшие</button>
+        <button type="button" class="period-button" data-view="archive" aria-pressed="false">Архив</button>
+      </div>
+      <div class="filters">
+        <div class="search">
+          <label class="sr-only" for="search">Поиск событий</label>
+          <span class="search-icon" aria-hidden="true"></span>
+          <input type="search" id="search" placeholder="Поиск событий" autocomplete="off">
+        </div>
+        <select id="format" aria-label="Формат">
+          <option value="">Все форматы</option>
+          <option value="offline">Очно</option>
+          <option value="online">Онлайн</option>
+          <option value="hybrid">Гибрид</option>
+        </select>
+      </div>
+    </div>
+
+    <section class="calendar-section" aria-labelledby="calendar-title">
+      <div class="section-header">
+        <h2 id="calendar-title">Все события</h2>
+        <div class="month-nav" id="month-nav" hidden>
+          <button type="button" id="prev-month" aria-label="Предыдущий месяц"><span aria-hidden="true">‹</span></button>
+          <label class="sr-only" for="month">Месяц с событиями</label>
+          <select id="month"></select>
+          <button type="button" id="next-month" aria-label="Следующий месяц"><span aria-hidden="true">›</span></button>
+        </div>
+      </div>
+      <p id="results" class="sr-only" role="status"></p>
+      <div class="event-grid" id="events">$event_cards
+      </div>
+      <div id="empty" class="empty" hidden>
+        <p id="empty-text"></p>
+        <button type="button" id="reset-filters">Сбросить фильтры</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <span>Проектим / Афиша</span>
+    <a href="https://github.com/Anatoly-Sobolev/projectim-afisha">Репозиторий</a>
+  </footer>
+</body>
+</html>
